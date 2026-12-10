@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-wine-950: #180509;
+  --color-wine-900: #290810;
+  --color-wine-800: #4A0D1A;
+  --color-wine-700: #701424;
+  --color-wine-600: #901B2D;
+  --color-wine-500: #AC2439;
+
+  --color-gold-300: #FFE07A;
+  --color-gold-400: #FCC221;
+  --color-gold-500: #E2A510;
+  --color-gold-600: #B37E08;
+  --color-gold-700: #8A5F05;
+
+  --color-ivory-50: #FDFBF8;
+  --color-ivory-100: #FAF6F0;
+  --color-ivory-200: #F1E8DC;
+  --color-ivory-300: #E2D4C3;
+
+  --color-ink-900: #1F1114;
+  --color-ink-700: #473338;
+  --color-ink-500: #6E585D;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-serif-editorial {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom hairline architectural accents */
+.gold-hairline {
+  background: linear-gradient(90deg, transparent, rgba(252, 194, 33, 0.55), transparent);
+}
+
+.wine-hairline {
+  background: linear-gradient(90deg, transparent, rgba(144, 27, 45, 0.25), transparent);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #180509;
+}
+::-webkit-scrollbar-thumb {
+  background: #611220;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #901B2D;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
