@@ -8,6 +8,7 @@ import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { Preloader } from './components/Preloader';
 
 export function App() {
   const [selectedArea, setSelectedArea] = useState<string>('');
@@ -22,6 +23,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#180509] text-[#FAF6F0]">
+      <Preloader />
       <Navbar />
       <main>
         <Hero />
