@@ -42,7 +42,7 @@ export const Hero: React.FC = () => {
       {/* Full-bleed Burgundy Legal Studio Background Image */}
       <div className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
         <img
-          src="/images/hero-borgonha.webp"
+          src="/images/hero-borgonha-hd.webp"
           alt=""
           aria-hidden="true"
           fetchPriority="high"
