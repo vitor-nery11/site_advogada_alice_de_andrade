@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import { ArrowRight, ShieldCheck, MapPin, MessageCircle, Star } from 'lucide-react';
 import BlurText from './reactbits/BlurText';
 import Magnet from './reactbits/Magnet';
 import CountUp from './reactbits/CountUp';
 import { AliceLogo } from './AliceLogo';
+import { gsap, prefersReducedMotion } from '../lib/gsapSetup';
 
 const COMMITMENT_METRICS = [
   {
@@ -33,19 +34,75 @@ const COMMITMENT_METRICS = [
 ];
 
 export const Hero: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const bgImgRef = useRef<HTMLImageElement>(null);
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (!section || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      if (bgImgRef.current) {
+        gsap.fromTo(
+          bgImgRef.current,
+          { yPercent: 0, scale: 1 },
+          {
+            yPercent: 10,
+            scale: 1.07,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 0.7,
+            },
+          }
+        );
+      }
+
+      gsap.from('[data-gsap="hero-card"]', {
+        y: 34,
+        opacity: 0,
+        scale: 0.97,
+        duration: 0.85,
+        delay: 0.25,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
+
+      gsap.from('[data-gsap="hero-metric"]', {
+        y: 28,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '[data-gsap="hero-metrics-wrap"]',
+          start: 'top 92%',
+          once: true,
+        },
+      });
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="inicio"
       className="relative isolate min-h-[92vh] flex flex-col justify-between overflow-hidden bg-[#180509] pt-28 pb-12 sm:pt-36 sm:pb-16"
     >
       {/* Full-bleed Burgundy Legal Studio Background Image */}
       <div className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
         <img
+          ref={bgImgRef}
           src="/images/hero-borgonha-clean.webp"
           alt=""
           aria-hidden="true"
           fetchPriority="high"
-          className="h-full w-full object-cover object-[28%_center] sm:object-center"
+          className="h-full w-full object-cover object-[28%_center] sm:object-center will-change-transform"
         />
       </div>
 
@@ -138,7 +195,7 @@ export const Hero: React.FC = () => {
         </div>
 
         {/* Right Floating Glass Identity Card letting the Hero background breathe */}
-        <div className="lg:col-span-5 lg:self-end">
+        <div className="lg:col-span-5 lg:self-end" data-gsap="hero-card">
           <div className="mx-auto max-w-md lg:ml-auto lg:mr-0">
             <div className="rounded-3xl border border-[#FCC221]/28 bg-[#180509]/72 p-6 sm:p-7 shadow-[0_28px_70px_rgba(0,0,0,0.6)] backdrop-blur-xl">
               <div className="flex items-center gap-4">
@@ -180,12 +237,13 @@ export const Hero: React.FC = () => {
       </div>
 
       {/* Institutional Commitments Strip with React Bits CountUp */}
-      <div className="mx-auto mt-14 sm:mt-20 w-full max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto mt-14 sm:mt-20 w-full max-w-7xl px-5 sm:px-8" data-gsap="hero-metrics-wrap">
         <div className="gold-hairline h-px w-full mb-8 opacity-60" />
         <div className="grid grid-cols-2 gap-6 sm:gap-8 lg:grid-cols-4">
           {COMMITMENT_METRICS.map((metric) => (
             <div
               key={metric.label}
+              data-gsap="hero-metric"
               className="flex flex-col border-l border-[#FCC221]/25 pl-4 sm:pl-5"
             >
               <div className="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#FCC221] tracking-tight">

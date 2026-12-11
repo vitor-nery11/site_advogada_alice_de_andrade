@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { AliceLogo } from './AliceLogo';
+import { ScrollTrigger } from '../lib/gsapSetup';
 
 type Phase = 'drawing' | 'opening' | 'done';
 
@@ -18,6 +19,9 @@ export const Preloader: React.FC = () => {
   useEffect(() => {
     if (phase === 'done') {
       document.body.style.overflow = '';
+      window.requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
       return;
     }
 

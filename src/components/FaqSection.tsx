@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import AnimatedContent from './reactbits/AnimatedContent';
+import { gsap, prefersReducedMotion } from '../lib/gsapSetup';
 
 const FAQS = [
   {
@@ -32,29 +32,77 @@ const FAQS = [
 
 export const FaqSection: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (!section || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('[data-gsap="faq-head"]', {
+        y: 26,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.09,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 84%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-gsap="faq-item"]', {
+        y: 28,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.085,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: listRef.current,
+          start: 'top 86%',
+          once: true,
+        },
+      });
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <section id="duvidas" className="scroll-mt-20 bg-[#FAF6F0] py-20 sm:py-28 text-[#1F1114]">
+    <section
+      ref={sectionRef}
+      id="duvidas"
+      className="scroll-mt-20 bg-[#FAF6F0] py-20 sm:py-28 text-[#1F1114]"
+    >
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
-        <AnimatedContent distance={26} duration={0.7} threshold={0.15}>
-          <div className="text-center">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#901B2D]">
-              <span className="h-px w-6 bg-[#901B2D]" />
-              Perguntas Frequentes
-              <span className="h-px w-6 bg-[#901B2D]" />
-            </span>
-            <h2 className="mt-3 font-serif-editorial text-3xl font-semibold leading-tight text-[#1F1114] sm:text-4xl lg:text-5xl">
-              Dúvidas comuns antes do primeiro contato.
-            </h2>
-          </div>
-        </AnimatedContent>
+        <div className="text-center">
+          <span
+            data-gsap="faq-head"
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#901B2D]"
+          >
+            <span className="h-px w-6 bg-[#901B2D]" />
+            Perguntas Frequentes
+            <span className="h-px w-6 bg-[#901B2D]" />
+          </span>
+          <h2
+            data-gsap="faq-head"
+            className="mt-3 font-serif-editorial text-3xl font-semibold leading-tight text-[#1F1114] sm:text-4xl lg:text-5xl"
+          >
+            Dúvidas comuns antes do primeiro contato.
+          </h2>
+        </div>
 
-        <div className="mt-12 space-y-3.5">
+        <div ref={listRef} className="mt-12 space-y-3.5">
           {FAQS.map((item, index) => {
             const isOpen = openIndex === index;
             return (
               <div
                 key={item.question}
+                data-gsap="faq-item"
                 className={`overflow-hidden rounded-2xl border transition-all duration-300 ${
                   isOpen
                     ? 'border-[#901B2D]/30 bg-[#FDFBF8] shadow-[0_12px_32px_rgba(144,27,45,0.07)]'

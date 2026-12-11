@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   Phone,
   MapPin,
@@ -12,8 +12,8 @@ import {
 } from 'lucide-react';
 import Aurora from './reactbits/Aurora';
 import Magnet from './reactbits/Magnet';
-import AnimatedContent from './reactbits/AnimatedContent';
 import { PRACTICE_AREAS } from './PracticeAreas';
+import { gsap, prefersReducedMotion } from '../lib/gsapSetup';
 
 const WHATSAPP_NUMBER = '5573991663676';
 const PHONE_DISPLAY = '(73) 99166-3676';
@@ -34,6 +34,58 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedArea }) 
   const [message, setMessage] = useState('');
   const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (!section || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('[data-gsap="contact-left"]', {
+        y: 28,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.09,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 84%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-gsap="contact-form"]', {
+        y: 36,
+        opacity: 0,
+        scale: 0.98,
+        duration: 0.8,
+        delay: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '[data-gsap="contact-form"]',
+          start: 'top 86%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-gsap="contact-map"]', {
+        y: 34,
+        opacity: 0,
+        duration: 0.75,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '[data-gsap="contact-map"]',
+          start: 'top 88%',
+          once: true,
+        },
+      });
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
 
   useEffect(() => {
     if (selectedArea) {
@@ -64,6 +116,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedArea }) 
 
   return (
     <section
+      ref={sectionRef}
       id="contato"
       className="relative isolate scroll-mt-20 overflow-hidden bg-[#180509] py-20 sm:py-28 text-[#FAF6F0]"
     >
@@ -92,99 +145,112 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedArea }) 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Contact Info */}
           <div className="lg:col-span-5 flex flex-col justify-between">
-            <AnimatedContent distance={28} duration={0.7} threshold={0.15}>
-              <div>
-                <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#FCC221]">
-                  <span className="h-px w-8 bg-[#FCC221]" />
-                  Agendamento & Localização
-                </span>
-                <h2 className="mt-3 font-serif-editorial text-3xl font-semibold leading-tight text-[#FAF6F0] sm:text-4xl lg:text-5xl">
-                  Converse com a Dra. Alice em total sigilo.
-                </h2>
-                <p className="mt-4 text-base leading-relaxed text-[#FAF6F0]/75">
-                  Atendimento presencial no Centro de Ilhéus e consultoria online para todo o
-                  Brasil.
-                </p>
+            <div>
+              <span
+                data-gsap="contact-left"
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#FCC221]"
+              >
+                <span className="h-px w-8 bg-[#FCC221]" />
+                Agendamento & Localização
+              </span>
+              <h2
+                data-gsap="contact-left"
+                className="mt-3 font-serif-editorial text-3xl font-semibold leading-tight text-[#FAF6F0] sm:text-4xl lg:text-5xl"
+              >
+                Converse com a Dra. Alice em total sigilo.
+              </h2>
+              <p
+                data-gsap="contact-left"
+                className="mt-4 text-base leading-relaxed text-[#FAF6F0]/75"
+              >
+                Atendimento presencial no Centro de Ilhéus e consultoria online para todo o Brasil.
+              </p>
 
-                <div className="mt-8 space-y-4">
-                  {/* WhatsApp / Phone */}
-                  <a
-                    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                      'Olá, Dra. Alice de Andrade! Gostaria de agendar uma consulta jurídica.'
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-start gap-4 rounded-2xl border border-[#FCC221]/20 bg-[#290810]/70 p-4 backdrop-blur-sm transition-all duration-300 hover:border-[#FCC221]/55 hover:bg-[#290810]"
-                  >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#901B2D]/70 text-[#FCC221]">
-                      <Phone className="h-5 w-5" />
+              <div className="mt-8 space-y-4">
+                {/* WhatsApp / Phone */}
+                <a
+                  data-gsap="contact-left"
+                  href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                    'Olá, Dra. Alice de Andrade! Gostaria de agendar uma consulta jurídica.'
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-start gap-4 rounded-2xl border border-[#FCC221]/20 bg-[#290810]/70 p-4 backdrop-blur-sm transition-all duration-300 hover:border-[#FCC221]/55 hover:bg-[#290810]"
+                >
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#901B2D]/70 text-[#FCC221]">
+                    <Phone className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-sm font-semibold text-[#FAF6F0]">Telefone & WhatsApp</p>
+                      <ExternalLink className="h-3.5 w-3.5 text-[#FCC221]/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="text-sm font-semibold text-[#FAF6F0]">Telefone & WhatsApp</p>
-                        <ExternalLink className="h-3.5 w-3.5 text-[#FCC221]/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </div>
-                      <p className="mt-0.5 text-base font-semibold text-[#FCC221]">{PHONE_DISPLAY}</p>
-                      <p className="mt-0.5 text-xs text-[#FAF6F0]/60">
-                        Clique para iniciar conversa direta pelo WhatsApp
-                      </p>
-                    </div>
-                  </a>
+                    <p className="mt-0.5 text-base font-semibold text-[#FCC221]">{PHONE_DISPLAY}</p>
+                    <p className="mt-0.5 text-xs text-[#FAF6F0]/60">
+                      Clique para iniciar conversa direta pelo WhatsApp
+                    </p>
+                  </div>
+                </a>
 
-                  {/* Address */}
-                  <a
-                    href={MAPS_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-start gap-4 rounded-2xl border border-[#FCC221]/15 bg-[#290810]/65 p-4 backdrop-blur-sm transition-all duration-300 hover:border-[#FCC221]/45 hover:bg-[#290810]"
-                  >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#901B2D]/60 text-[#FCC221]">
-                      <MapPin className="h-5 w-5" />
+                {/* Address */}
+                <a
+                  data-gsap="contact-left"
+                  href={MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-start gap-4 rounded-2xl border border-[#FCC221]/15 bg-[#290810]/65 p-4 backdrop-blur-sm transition-all duration-300 hover:border-[#FCC221]/45 hover:bg-[#290810]"
+                >
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#901B2D]/60 text-[#FCC221]">
+                    <MapPin className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-sm font-semibold text-[#FAF6F0]">Endereço do Escritório</p>
+                      <ExternalLink className="h-3.5 w-3.5 text-[#FCC221]/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="text-sm font-semibold text-[#FAF6F0]">Endereço do Escritório</p>
-                        <ExternalLink className="h-3.5 w-3.5 text-[#FCC221]/70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                      </div>
-                      <p className="mt-0.5 text-sm text-[#FAF6F0]/85">{ADDRESS_LINE_1}</p>
-                      <p className="text-xs text-[#FAF6F0]/65">{ADDRESS_LINE_2}</p>
-                      <p className="mt-1 text-[11px] font-medium text-[#FCC221]/85">
-                        Plus Code: 6X28+4G Centro, Ilhéus - BA • Traçar rota
-                      </p>
-                    </div>
-                  </a>
+                    <p className="mt-0.5 text-sm text-[#FAF6F0]/85">{ADDRESS_LINE_1}</p>
+                    <p className="text-xs text-[#FAF6F0]/65">{ADDRESS_LINE_2}</p>
+                    <p className="mt-1 text-[11px] font-medium text-[#FCC221]/85">
+                      Plus Code: 6X28+4G Centro, Ilhéus - BA • Traçar rota
+                    </p>
+                  </div>
+                </a>
 
-                  {/* Hours + Google Rating */}
-                  <div className="flex items-start gap-4 rounded-2xl border border-[#FCC221]/15 bg-[#290810]/65 p-4 backdrop-blur-sm">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#901B2D]/60 text-[#FCC221]">
-                      <Clock className="h-5 w-5" />
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-sm font-semibold text-[#FAF6F0]">Horário de Atendimento</p>
-                      <p className="mt-0.5 text-sm text-[#FAF6F0]/75">
-                        Segunda a Sexta, até as 18:00
-                      </p>
-                      <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#FCC221]/25 bg-[#180509]/70 px-2.5 py-1 text-xs text-[#FAF6F0]/85">
-                        <Star className="h-3.5 w-3.5 fill-[#FCC221] text-[#FCC221]" />
-                        <span className="font-semibold text-[#FCC221]">5,0</span>
-                        <span className="text-[#FAF6F0]/65">avaliação no Google Maps</span>
-                      </div>
+                {/* Hours + Google Rating */}
+                <div
+                  data-gsap="contact-left"
+                  className="flex items-start gap-4 rounded-2xl border border-[#FCC221]/15 bg-[#290810]/65 p-4 backdrop-blur-sm"
+                >
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#901B2D]/60 text-[#FCC221]">
+                    <Clock className="h-5 w-5" />
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-sm font-semibold text-[#FAF6F0]">Horário de Atendimento</p>
+                    <p className="mt-0.5 text-sm text-[#FAF6F0]/75">
+                      Segunda a Sexta, até as 18:00
+                    </p>
+                    <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[#FCC221]/25 bg-[#180509]/70 px-2.5 py-1 text-xs text-[#FAF6F0]/85">
+                      <Star className="h-3.5 w-3.5 fill-[#FCC221] text-[#FCC221]" />
+                      <span className="font-semibold text-[#FCC221]">5,0</span>
+                      <span className="text-[#FAF6F0]/65">avaliação no Google Maps</span>
                     </div>
                   </div>
                 </div>
               </div>
-            </AnimatedContent>
+            </div>
 
-            <div className="mt-7 flex items-center gap-2.5 text-xs text-[#FAF6F0]/55">
+            <div
+              data-gsap="contact-left"
+              className="mt-7 flex items-center gap-2.5 text-xs text-[#FAF6F0]/55"
+            >
               <ShieldCheck className="h-4 w-4 text-[#FCC221] shrink-0" />
               <span>Seus dados são protegidos pelo sigilo advocatício e pela LGPD.</span>
             </div>
           </div>
 
           {/* Right Form Card */}
-          <div className="lg:col-span-7">
-            <AnimatedContent distance={32} duration={0.75} delay={0.08} threshold={0.12}>
-              <div className="rounded-[1.75rem] border border-[#FCC221]/20 bg-[#23070D]/90 p-6 sm:p-9 shadow-[0_28px_70px_rgba(0,0,0,0.55)] backdrop-blur-xl">
+          <div className="lg:col-span-7" data-gsap="contact-form">
+            <div className="rounded-[1.75rem] border border-[#FCC221]/20 bg-[#23070D]/90 p-6 sm:p-9 shadow-[0_28px_70px_rgba(0,0,0,0.55)] backdrop-blur-xl">
                 {submitted ? (
                   <div className="flex flex-col items-center py-8 text-center">
                     <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#FCC221]/15 text-[#FCC221] border border-[#FCC221]/35">
@@ -363,42 +429,42 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ selectedArea }) 
                   </form>
                 )}
               </div>
-            </AnimatedContent>
           </div>
         </div>
 
         {/* Embedded Google Maps Location Card */}
-        <AnimatedContent distance={28} duration={0.7} threshold={0.1} className="mt-12">
-          <div className="overflow-hidden rounded-[1.75rem] border border-[#FCC221]/20 bg-[#23070D]/80 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
-            <div className="flex flex-col gap-3 border-b border-[#FCC221]/15 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-3">
-                <MapPin className="h-4 w-4 text-[#FCC221] shrink-0" />
-                <p className="text-xs sm:text-sm text-[#FAF6F0]/85">
-                  <strong className="font-semibold text-[#FAF6F0]">Edifício Cidade de Ilhéus</strong>{' '}
-                  — R. Cel. Paiva, 14, Centro, Ilhéus - BA, 45653-310
-                </p>
-              </div>
-              <a
-                href={MAPS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FCC221] hover:text-[#FFE07A] shrink-0"
-              >
-                <span>Abrir rotas no Google Maps</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
+        <div
+          data-gsap="contact-map"
+          className="mt-12 overflow-hidden rounded-[1.75rem] border border-[#FCC221]/20 bg-[#23070D]/80 shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+        >
+          <div className="flex flex-col gap-3 border-b border-[#FCC221]/15 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-3">
+              <MapPin className="h-4 w-4 text-[#FCC221] shrink-0" />
+              <p className="text-xs sm:text-sm text-[#FAF6F0]/85">
+                <strong className="font-semibold text-[#FAF6F0]">Edifício Cidade de Ilhéus</strong>{' '}
+                — R. Cel. Paiva, 14, Centro, Ilhéus - BA, 45653-310
+              </p>
             </div>
-            <div className="h-64 sm:h-72 w-full bg-[#180509]">
-              <iframe
-                title="Localização do escritório Dra. Alice de Andrade - Edifício Cidade de Ilhéus"
-                src="https://maps.google.com/maps?q=R.%20Cel.%20Paiva,%2014%20-%20Centro,%20Ilh%C3%A9us%20-%20BA,%2045653-310&t=&z=16&ie=UTF8&iwloc=&output=embed"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-full w-full border-0 grayscale-[25%] contrast-[1.05]"
-              />
-            </div>
+            <a
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#FCC221] hover:text-[#FFE07A] shrink-0"
+            >
+              <span>Abrir rotas no Google Maps</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
           </div>
-        </AnimatedContent>
+          <div className="h-64 sm:h-72 w-full bg-[#180509]">
+            <iframe
+              title="Localização do escritório Dra. Alice de Andrade - Edifício Cidade de Ilhéus"
+              src="https://maps.google.com/maps?q=R.%20Cel.%20Paiva,%2014%20-%20Centro,%20Ilh%C3%A9us%20-%20BA,%2045653-310&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="h-full w-full border-0 grayscale-[25%] contrast-[1.05]"
+            />
+          </div>
+        </div>
       </div>
     </section>
   );

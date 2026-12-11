@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   ShieldCheck,
   Gavel,
@@ -9,7 +9,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import SpotlightCard from './reactbits/SpotlightCard';
-import AnimatedContent from './reactbits/AnimatedContent';
+import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/gsapSetup';
 
 export interface PracticeArea {
   id: string;
@@ -112,82 +112,157 @@ interface PracticeAreasProps {
 
 export const PracticeAreas: React.FC<PracticeAreasProps> = ({ onSelectArea }) => {
   const [filter, setFilter] = useState<FilterKey>('todas');
+  const sectionRef = useRef<HTMLElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const isFirstRender = useRef(true);
 
   const visibleAreas =
     filter === 'todas'
       ? PRACTICE_AREAS
       : PRACTICE_AREAS.filter((area) => area.category === filter);
 
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (!section || prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('[data-gsap="areas-head"]', {
+        y: 30,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.09,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 84%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-gsap="area-card"]', {
+        y: 44,
+        opacity: 0,
+        scale: 0.96,
+        duration: 0.72,
+        stagger: 0.09,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: gridRef.current,
+          start: 'top 86%',
+          once: true,
+        },
+      });
+    }, section);
+
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+
+    const grid = gridRef.current;
+    if (!grid) return;
+
+    if (!prefersReducedMotion()) {
+      const cards = grid.querySelectorAll('[data-gsap="area-card"]');
+      gsap.fromTo(
+        cards,
+        { y: 24, opacity: 0, scale: 0.97 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.48,
+          stagger: 0.06,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        }
+      );
+    }
+
+    ScrollTrigger.refresh();
+  }, [filter]);
+
   return (
-    <section id="atuacao" className="relative scroll-mt-20 bg-[#FAF6F0] py-20 sm:py-28 text-[#1F1114]">
+    <section
+      ref={sectionRef}
+      id="atuacao"
+      className="relative scroll-mt-20 bg-[#FAF6F0] py-20 sm:py-28 text-[#1F1114]"
+    >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Section Header */}
-        <AnimatedContent distance={30} duration={0.7} threshold={0.15}>
-          <div className="flex flex-col gap-7">
-            <div className="max-w-3xl">
-              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#901B2D]">
-                <span className="h-px w-8 bg-[#901B2D]" />
-                Áreas de Atuação
-              </span>
-              <h2 className="mt-3 font-serif-editorial text-3xl font-semibold leading-tight text-[#1F1114] sm:text-4xl lg:text-5xl">
-                Atuação completa nas seis frentes essenciais do Direito.
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#473338] sm:text-lg">
-                Defesa técnica dedicada nas áreas{' '}
-                <strong className="font-semibold text-[#1F1114]">
-                  Previdenciária, Criminal, Civil, Consumidor, Tributária e Trabalhista
-                </strong>
-                , com foco em clareza, agilidade e resultados seguros.
-              </p>
-            </div>
-
-            {/* Clean Single-Line Segmented Filter on Desktop / Pill Chips on Mobile */}
-            <div
-              role="tablist"
-              aria-label="Filtrar áreas de atuação"
-              className="flex flex-wrap items-center gap-2 sm:inline-flex sm:flex-nowrap sm:self-start sm:gap-1 sm:rounded-full sm:border sm:border-[#901B2D]/15 sm:bg-[#F1E8DC] sm:p-1.5"
+        <div className="flex flex-col gap-7">
+          <div className="max-w-3xl">
+            <span
+              data-gsap="areas-head"
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#901B2D]"
             >
-              {[
-                { key: 'todas', label: 'Todas' },
-                { key: 'previdenciario-trabalhista', label: 'Previdenciário & Trabalhista' },
-                { key: 'civel-consumidor', label: 'Civil & Consumidor' },
-                { key: 'criminal-tributario', label: 'Criminal & Tributário' },
-              ].map((tab) => {
-                const active = filter === tab.key;
-                return (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setFilter(tab.key as FilterKey)}
-                    className={`whitespace-nowrap rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer ${
-                      active
-                        ? 'bg-[#901B2D] text-[#FAF6F0] shadow-sm'
-                        : 'border border-[#901B2D]/15 bg-[#F1E8DC] text-[#473338] hover:text-[#901B2D] sm:border-transparent sm:bg-transparent'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
+              <span className="h-px w-8 bg-[#901B2D]" />
+              Áreas de Atuação
+            </span>
+            <h2
+              data-gsap="areas-head"
+              className="mt-3 font-serif-editorial text-3xl font-semibold leading-tight text-[#1F1114] sm:text-4xl lg:text-5xl"
+            >
+              Atuação completa nas seis frentes essenciais do Direito.
+            </h2>
+            <p
+              data-gsap="areas-head"
+              className="mt-4 text-base leading-relaxed text-[#473338] sm:text-lg"
+            >
+              Defesa técnica dedicada nas áreas{' '}
+              <strong className="font-semibold text-[#1F1114]">
+                Previdenciária, Criminal, Civil, Consumidor, Tributária e Trabalhista
+              </strong>
+              , com foco em clareza, agilidade e resultados seguros.
+            </p>
           </div>
-        </AnimatedContent>
+
+          {/* Clean Single-Line Segmented Filter on Desktop / Pill Chips on Mobile */}
+          <div
+            data-gsap="areas-head"
+            role="tablist"
+            aria-label="Filtrar áreas de atuação"
+            className="flex flex-wrap items-center gap-2 sm:inline-flex sm:flex-nowrap sm:self-start sm:gap-1 sm:rounded-full sm:border sm:border-[#901B2D]/15 sm:bg-[#F1E8DC] sm:p-1.5"
+          >
+            {[
+              { key: 'todas', label: 'Todas' },
+              { key: 'previdenciario-trabalhista', label: 'Previdenciário & Trabalhista' },
+              { key: 'civel-consumidor', label: 'Civil & Consumidor' },
+              { key: 'criminal-tributario', label: 'Criminal & Tributário' },
+            ].map((tab) => {
+              const active = filter === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setFilter(tab.key as FilterKey)}
+                  className={`whitespace-nowrap rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all duration-300 cursor-pointer ${
+                    active
+                      ? 'bg-[#901B2D] text-[#FAF6F0] shadow-sm'
+                      : 'border border-[#901B2D]/15 bg-[#F1E8DC] text-[#473338] hover:text-[#901B2D] sm:border-transparent sm:bg-transparent'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
         {/* Cards Grid powered by React Bits SpotlightCard */}
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {visibleAreas.map((area, index) => {
+        <div ref={gridRef} className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {visibleAreas.map((area) => {
             const Icon = area.icon;
             return (
-              <AnimatedContent
-                key={area.id}
-                distance={36}
-                duration={0.65}
-                delay={index * 0.06}
-                threshold={0.1}
-                className="h-full"
-              >
+              <div key={area.id} data-gsap="area-card" className="h-full">
                 <SpotlightCard
                   theme="light"
                   spotlightColor="#901B2D"
@@ -254,7 +329,7 @@ export const PracticeAreas: React.FC<PracticeAreasProps> = ({ onSelectArea }) =>
                     </button>
                   </div>
                 </SpotlightCard>
-              </AnimatedContent>
+              </div>
             );
           })}
         </div>
