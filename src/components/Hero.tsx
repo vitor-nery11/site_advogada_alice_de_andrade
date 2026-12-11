@@ -40,31 +40,53 @@ export const Hero: React.FC = () => {
       id="inicio"
       className="relative isolate min-h-[92vh] flex flex-col justify-between overflow-hidden bg-[#180509] pt-28 pb-12 sm:pt-36 sm:pb-16"
     >
-      {/* React Bits Aurora WebGL Background tuned to brand wine & warm gold */}
-      <div className="pointer-events-none absolute inset-0 -z-20">
+      {/* Full-bleed Burgundy Legal Studio Background Image */}
+      <div className="pointer-events-none absolute inset-0 -z-30 overflow-hidden">
+        <img
+          src="/images/hero-borgonha.webp"
+          alt=""
+          aria-hidden="true"
+          fetchPriority="high"
+          className="h-full w-full object-cover object-[28%_center] sm:object-center scale-[1.01]"
+        />
+      </div>
+
+      {/* Directional editorial wine scrims for crisp text readability */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-20"
+        style={{
+          background:
+            'linear-gradient(95deg, rgba(24,5,9,0.93) 0%, rgba(24,5,9,0.78) 46%, rgba(24,5,9,0.42) 100%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-20"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(24,5,9,0.72) 0%, rgba(24,5,9,0.12) 32%, rgba(24,5,9,0.45) 75%, rgba(24,5,9,0.97) 100%)',
+        }}
+      />
+
+      {/* Subtle React Bits Aurora light wash blended over background */}
+      <div className="pointer-events-none absolute inset-0 -z-10 mix-blend-soft-light">
         <Aurora
           colorStops={['#5E0E1D', '#901B2D', '#C98A14', '#4A0A16']}
-          amplitude={1.05}
-          blend={0.58}
-          speed={0.45}
-          opacity={0.78}
-          brightness={0.92}
-          layers={3}
+          amplitude={0.95}
+          blend={0.55}
+          speed={0.4}
+          opacity={0.48}
+          brightness={0.9}
+          layers={2}
           mouseInteraction={true}
           className="h-full w-full"
         />
       </div>
 
-      {/* Subtle architectural dark radial vignette + vertical editorial guide lines */}
       <div
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            'radial-gradient(ellipse 80% 70% at 50% 25%, rgba(24,5,9,0.22) 0%, rgba(24,5,9,0.78) 68%, rgba(24,5,9,0.97) 100%)',
-        }}
-      />
-      <div
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.06]"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.045]"
         style={{
           backgroundImage:
             'linear-gradient(to right, #FCC221 1px, transparent 1px), linear-gradient(to bottom, #FCC221 1px, transparent 1px)',
@@ -155,36 +177,42 @@ export const Hero: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Architectural Visual Frame */}
-        <div className="lg:col-span-5 relative">
-          <div className="relative mx-auto max-w-md lg:max-w-none">
-            {/* Decorative thin gold architectural offset border */}
-            <div className="pointer-events-none absolute -inset-3 rounded-[2rem] border border-[#FCC221]/20 hidden sm:block" />
-
-            <div className="relative overflow-hidden rounded-[1.75rem] border border-[#FCC221]/25 bg-[#290810] shadow-[0_32px_80px_rgba(0,0,0,0.65)]">
-              <div className="aspect-[4/4.3] sm:aspect-[4/4.5] w-full overflow-hidden">
-                <img
-                  src="/images/office-editorial.jpg"
-                  alt="Ambiente executivo contemporâneo do escritório Alice de Andrade Advocacia"
-                  className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
-                />
+        {/* Right Floating Glass Identity Card letting the Hero background breathe */}
+        <div className="lg:col-span-5 lg:self-end">
+          <div className="mx-auto max-w-md lg:ml-auto lg:mr-0">
+            <div className="rounded-3xl border border-[#FCC221]/28 bg-[#180509]/72 p-6 sm:p-7 shadow-[0_28px_70px_rgba(0,0,0,0.6)] backdrop-blur-xl">
+              <div className="flex items-center gap-4">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#901B2D]/45 border border-[#FCC221]/35 p-2.5">
+                  <AliceLogo variant="emblem" className="h-full w-auto" />
+                </div>
+                <div className="min-w-0">
+                  <p className="font-serif-editorial text-xl sm:text-2xl font-semibold leading-tight text-[#FAF6F0]">
+                    Dra. Alice de Andrade
+                  </p>
+                  <p className="mt-0.5 text-xs sm:text-sm font-medium tracking-wide text-[#FCC221]">
+                    Direito Previdenciário & Advocacia
+                  </p>
+                </div>
               </div>
 
-              {/* Soft bottom gradient overlay for crest card */}
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#180509] via-[#180509]/85 to-transparent p-5 sm:p-6 pt-16">
-                <div className="flex items-center gap-4 rounded-2xl border border-[#FCC221]/25 bg-[#180509]/80 p-4 backdrop-blur-md">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#901B2D]/40 border border-[#FCC221]/30 p-2">
-                    <AliceLogo variant="emblem" className="h-full w-auto" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="font-serif-editorial text-lg font-semibold leading-tight text-[#FAF6F0]">
-                      Dra. Alice de Andrade
-                    </p>
-                    <p className="mt-0.5 text-xs tracking-wide text-[#FCC221]/90">
-                      Direito Previdenciário & Advocacia • Ilhéus - BA
-                    </p>
-                  </div>
-                </div>
+              <div className="gold-hairline my-5 h-px w-full opacity-45" />
+
+              <div className="space-y-2.5 text-xs sm:text-sm text-[#FAF6F0]/80">
+                <p className="flex items-center justify-between gap-3">
+                  <span className="text-[#FAF6F0]/55">Localização</span>
+                  <span className="font-medium text-right">Ed. Cidade de Ilhéus • Centro, BA</span>
+                </p>
+                <p className="flex items-center justify-between gap-3">
+                  <span className="text-[#FAF6F0]/55">Avaliação Google</span>
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#FCC221]">
+                    <Star className="h-3.5 w-3.5 fill-[#FCC221] text-[#FCC221]" />
+                    5,0
+                  </span>
+                </p>
+                <p className="flex items-center justify-between gap-3">
+                  <span className="text-[#FAF6F0]/55">Atendimento</span>
+                  <span className="font-medium text-right">Seg a Sex, até as 18:00</span>
+                </p>
               </div>
             </div>
           </div>
