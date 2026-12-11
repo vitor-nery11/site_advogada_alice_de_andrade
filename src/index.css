@@ -4,53 +4,122 @@
   --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  --color-wine-950: #180509;
-  --color-wine-900: #290810;
-  --color-wine-800: #4A0D1A;
-  --color-wine-700: #701424;
+  --color-wine-950: #140407;
+  --color-wine-900: #1D060B;
+  --color-wine-800: #3E0B16;
+  --color-wine-700: #6A1322;
   --color-wine-600: #901B2D;
   --color-wine-500: #AC2439;
 
   --color-gold-300: #FFE07A;
   --color-gold-400: #FCC221;
-  --color-gold-500: #E2A510;
-  --color-gold-600: #B37E08;
-  --color-gold-700: #8A5F05;
+  --color-gold-500: #DF9E0E;
+  --color-gold-600: #A57206;
+  --color-gold-700: #7E5604;
 
-  --color-ivory-50: #FDFBF8;
-  --color-ivory-100: #FAF6F0;
-  --color-ivory-200: #F1E8DC;
-  --color-ivory-300: #E2D4C3;
+  --color-ivory-50: #FCF9F5;
+  --color-ivory-100: #F7F2EA;
+  --color-ivory-200: #EDE4D8;
+  --color-ivory-300: #DDD0BF;
 
-  --color-ink-900: #1F1114;
-  --color-ink-700: #473338;
-  --color-ink-500: #6E585D;
+  --color-ink-900: #190D10;
+  --color-ink-700: #4A383C;
+  --color-ink-500: #736065;
+}
+
+:root {
+  /* Emil Kowalski custom easing system */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     scroll-behavior: smooth;
     overflow-x: clip;
   }
 
   body {
     overflow-x: clip;
+    background-color: #140407;
+    color: #F7F2EA;
   }
 
-  h1, h2, h3, .font-serif-editorial {
+  /* Size-specific optical tracking & leading (Apple / Emil typography discipline) */
+  h1 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.035em;
+    line-height: 1.03;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    letter-spacing: -0.028em;
+    line-height: 1.08;
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.018em;
+    line-height: 1.2;
+  }
+
+  .tabular-nums-clean {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-/* Custom hairline architectural accents */
-.gold-hairline {
-  background: linear-gradient(90deg, transparent, rgba(252, 194, 33, 0.55), transparent);
+/* Tactile button press feedback (Emil Kowalski: scale 0.97 on :active, 140ms ease-out) */
+.btn-press {
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 180ms ease;
 }
 
-.wine-hairline {
-  background: linear-gradient(90deg, transparent, rgba(144, 27, 45, 0.25), transparent);
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+/* Gate pointer hover motion to fine-pointer devices only */
+@media (hover: hover) and (pointer: fine) {
+  .hover-arrow:hover .arrow-shift {
+    transform: translate3d(3px, -2px, 0);
+  }
+
+  .hover-arrow-x:hover .arrow-shift-x {
+    transform: translate3d(4px, 0, 0);
+  }
+}
+
+.arrow-shift,
+.arrow-shift-x {
+  transition: transform 180ms var(--ease-out);
+}
+
+/* Architectural 1px hairlines */
+.gold-hairline {
+  background: linear-gradient(90deg, transparent, rgba(252, 194, 33, 0.35), transparent);
+}
+
+/* Apple-style translucent chrome with reduced-transparency support */
+.glass-chrome {
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass-chrome {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: #180509 !important;
+  }
 }
 
 /* Subtle custom scrollbar */
@@ -58,10 +127,10 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #180509;
+  background: #140407;
 }
 ::-webkit-scrollbar-thumb {
-  background: #611220;
+  background: #5A101E;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -71,5 +140,8 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .btn-press:active {
+    transform: none;
   }
 }

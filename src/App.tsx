@@ -22,7 +22,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#180509] text-[#FAF6F0]">
+    <div className="min-h-screen bg-[#140407] text-[#F7F2EA]">
       <Preloader />
       <Navbar />
       <main>

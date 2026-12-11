@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { Plus, ArrowUpRight } from 'lucide-react';
 import { gsap, prefersReducedMotion } from '../lib/gsapSetup';
 
 const FAQS = [
@@ -11,7 +11,7 @@ const FAQS = [
   {
     question: 'O escritório realiza atendimento online para outras cidades?',
     answer:
-      'Sim. Além do atendimento presencial no Edifício Cidade de Ilhéus (Centro, Ilhéus - BA), realizamos consultas por videoconferência com a mesma qualidade técnica e sigilo, atendendo clientes em todo o Brasil.',
+      'Sim. Além do atendimento presencial no Edifício Cidade de Ilhéus (Centro, Ilhéus — BA), realizamos consultas por videoconferência com a mesma qualidade técnica e sigilo, atendendo clientes em todo o Brasil.',
   },
   {
     question: 'As informações enviadas pelo formulário são confidenciais?',
@@ -33,36 +33,20 @@ const FAQS = [
 export const FaqSection: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const sectionRef = useRef<HTMLElement>(null);
-  const listRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
     if (!section || prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
-      gsap.from('[data-gsap="faq-head"]', {
-        y: 26,
+      gsap.from('[data-reveal="faq"]', {
+        y: 16,
         opacity: 0,
-        duration: 0.7,
-        stagger: 0.09,
+        duration: 0.48,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: section,
-          start: 'top 84%',
-          once: true,
-        },
-      });
-
-      gsap.from('[data-gsap="faq-item"]', {
-        y: 28,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.085,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: listRef.current,
           start: 'top 86%',
           once: true,
         },
@@ -76,73 +60,75 @@ export const FaqSection: React.FC = () => {
     <section
       ref={sectionRef}
       id="duvidas"
-      className="scroll-mt-20 bg-[#FAF6F0] py-20 sm:py-28 text-[#1F1114]"
+      className="scroll-mt-24 bg-[#F7F2EA] py-24 sm:py-32 text-[#190D10]"
     >
-      <div className="mx-auto max-w-4xl px-5 sm:px-8">
-        <div className="text-center">
-          <span
-            data-gsap="faq-head"
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#901B2D]"
-          >
-            <span className="h-px w-6 bg-[#901B2D]" />
-            Perguntas Frequentes
-            <span className="h-px w-6 bg-[#901B2D]" />
-          </span>
-          <h2
-            data-gsap="faq-head"
-            className="mt-3 font-serif-editorial text-3xl font-semibold leading-tight text-[#1F1114] sm:text-4xl lg:text-5xl"
-          >
-            Dúvidas comuns antes do primeiro contato.
-          </h2>
-        </div>
+      <div data-reveal="faq" className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left Sticky Editorial Column */}
+          <div className="lg:col-span-4 lg:sticky lg:top-32 lg:self-start">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#901B2D]">
+              04 / Dúvidas Frequentes
+            </p>
+            <h2 className="mt-4 text-3xl font-medium text-[#190D10] sm:text-4xl">
+              Perguntas comuns antes do primeiro contato.
+            </h2>
+            <p className="mt-4 max-w-[38ch] text-[15px] leading-[1.65] text-[#4A383C]">
+              Se a sua dúvida for específica sobre um benefício, processo ou contrato, fale
+              diretamente com o escritório.
+            </p>
+            <a
+              href="#contato"
+              className="btn-press hover-arrow mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-[#901B2D] hover:text-[#6A1322]"
+            >
+              <span>Enviar sua dúvida</span>
+              <ArrowUpRight className="arrow-shift h-4 w-4" />
+            </a>
+          </div>
 
-        <div ref={listRef} className="mt-12 space-y-3.5">
-          {FAQS.map((item, index) => {
-            const isOpen = openIndex === index;
-            return (
-              <div
-                key={item.question}
-                data-gsap="faq-item"
-                className={`overflow-hidden rounded-2xl border transition-all duration-300 ${
-                  isOpen
-                    ? 'border-[#901B2D]/30 bg-[#FDFBF8] shadow-[0_12px_32px_rgba(144,27,45,0.07)]'
-                    : 'border-[#901B2D]/12 bg-[#FDFBF8]/75 hover:border-[#901B2D]/25'
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : index)}
-                  aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#901B2D]"
-                >
-                  <span className="font-serif-editorial text-xl sm:text-2xl font-semibold text-[#1F1114]">
-                    {item.question}
-                  </span>
-                  <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
-                      isOpen
-                        ? 'rotate-180 border-[#901B2D] bg-[#901B2D] text-[#FCC221]'
-                        : 'border-[#901B2D]/20 text-[#901B2D]'
-                    }`}
-                  >
-                    <ChevronDown className="h-4 w-4" />
-                  </span>
-                </button>
+          {/* Right Hairline Editorial Accordion */}
+          <div className="lg:col-span-8">
+            <div className="divide-y divide-[#190D10]/14 border-y border-[#190D10]/14">
+              {FAQS.map((item, index) => {
+                const isOpen = openIndex === index;
+                return (
+                  <div key={item.question}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenIndex(isOpen ? null : index)}
+                      aria-expanded={isOpen}
+                      className="flex w-full items-center justify-between gap-6 py-6 text-left cursor-pointer focus:outline-none focus-visible:text-[#901B2D]"
+                    >
+                      <span className="text-base sm:text-lg font-medium text-[#190D10]">
+                        {item.question}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-[transform,background-color,border-color,color] duration-200 ease-[var(--ease-out)] ${
+                          isOpen
+                            ? 'rotate-45 border-[#901B2D] bg-[#901B2D] text-[#F7F2EA]'
+                            : 'border-[#190D10]/18 text-[#190D10]'
+                        }`}
+                      >
+                        <Plus className="h-4 w-4" />
+                      </span>
+                    </button>
 
-                <div
-                  className={`grid transition-all duration-300 ease-out ${
-                    isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <p className="px-6 pb-6 text-sm sm:text-base leading-relaxed text-[#473338]">
-                      {item.answer}
-                    </p>
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-220 ease-[var(--ease-out)] ${
+                        isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <p className="max-w-[64ch] pb-6 text-sm sm:text-[15px] leading-[1.7] text-[#4A383C]">
+                          {item.answer}
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-            );
-          })}
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>

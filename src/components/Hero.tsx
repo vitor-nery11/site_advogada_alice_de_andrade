@@ -1,264 +1,145 @@
-import React, { useLayoutEffect, useRef } from 'react';
-import { ArrowRight, ShieldCheck, MapPin, MessageCircle, Star } from 'lucide-react';
+import React from 'react';
+import { ArrowRight, ArrowUpRight, MapPin, Star, Clock, ShieldCheck } from 'lucide-react';
 import BlurText from './reactbits/BlurText';
-import Magnet from './reactbits/Magnet';
-import CountUp from './reactbits/CountUp';
-import { AliceLogo } from './AliceLogo';
-import { gsap, prefersReducedMotion } from '../lib/gsapSetup';
 
-const COMMITMENT_METRICS = [
+const WHATSAPP_URL =
+  'https://wa.me/5573991663676?text=Ol%C3%A1%2C%20Dra.%20Alice%20de%20Andrade!%20Gostaria%20de%20agendar%20uma%20consulta%20jur%C3%ADdica.';
+
+const LEDGER_ITEMS = [
   {
-    to: 100,
-    suffix: '%',
-    label: 'Atendimento sigiloso',
-    detail: 'Condução direta e confidencial em cada caso',
+    icon: MapPin,
+    label: 'Sede',
+    value: 'Ed. Cidade de Ilhéus',
+    meta: 'R. Cel. Paiva, 14 · Centro, BA',
   },
   {
-    to: 360,
-    suffix: '°',
-    label: 'Visão jurídica integrada',
-    detail: 'Atuação preventiva, extrajudicial e contenciosa',
+    icon: ShieldCheck,
+    label: 'Especialidade',
+    value: 'Direito Previdenciário',
+    meta: 'Mais 5 áreas integradas',
   },
   {
-    to: 24,
-    suffix: 'h',
-    label: 'Retorno inicial ágil',
-    detail: 'Análise preliminar rápida para demandas prioritárias',
+    icon: Clock,
+    label: 'Atendimento',
+    value: 'Seg a Sex · até 18h',
+    meta: 'Presencial e online no Brasil',
   },
   {
-    to: 6,
-    suffix: '',
-    label: 'Áreas de atuação',
-    detail: 'Previdenciário, Criminal, Civil, Consumidor, Tributário e Trabalhista',
+    icon: Star,
+    label: 'Avaliação',
+    value: '5,0 no Google',
+    meta: 'Sigilo e atendimento direto',
   },
 ];
 
 export const Hero: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const bgImgRef = useRef<HTMLImageElement>(null);
-
-  useLayoutEffect(() => {
-    const section = sectionRef.current;
-    if (!section || prefersReducedMotion()) return;
-
-    const ctx = gsap.context(() => {
-      if (bgImgRef.current) {
-        gsap.fromTo(
-          bgImgRef.current,
-          { yPercent: 0, scale: 1 },
-          {
-            yPercent: 10,
-            scale: 1.07,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: section,
-              start: 'top top',
-              end: 'bottom top',
-              scrub: 0.7,
-            },
-          }
-        );
-      }
-
-      gsap.from('[data-gsap="hero-card"]', {
-        y: 34,
-        opacity: 0,
-        scale: 0.97,
-        duration: 0.85,
-        delay: 0.25,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      });
-
-      gsap.from('[data-gsap="hero-metric"]', {
-        y: 28,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.1,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: '[data-gsap="hero-metrics-wrap"]',
-          start: 'top 92%',
-          once: true,
-        },
-      });
-    }, section);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
       id="inicio"
-      className="relative isolate min-h-[92vh] flex flex-col justify-between overflow-hidden bg-[#180509] pt-28 pb-12 sm:pt-36 sm:pb-16"
+      className="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#140407] pt-32 pb-10 sm:pt-40 sm:pb-14"
     >
-      {/* Full-bleed Burgundy Legal Studio Background Image */}
+      {/* Full-bleed FFmpeg-cleaned Burgundy Legal Studio Background */}
       <div className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
         <img
-          ref={bgImgRef}
           src="/images/hero-borgonha-clean.webp"
           alt=""
           aria-hidden="true"
           fetchPriority="high"
-          className="h-full w-full object-cover object-[28%_center] sm:object-center will-change-transform"
+          className="h-full w-full object-cover object-[24%_center] sm:object-center"
         />
       </div>
 
-      {/* Light edge feathering only to preserve text legibility without hiding the image */}
+      {/* Eased multi-stop scrims (zero visible hard gradient edges — Emil Kowalski UI cheatsheet) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            'linear-gradient(90deg, rgba(24,5,9,0.52) 0%, rgba(24,5,9,0.22) 48%, rgba(24,5,9,0.04) 100%)',
+            'linear-gradient(92deg, rgba(20,4,7,0.78) 0%, rgba(20,4,7,0.68) 18%, rgba(20,4,7,0.48) 38%, rgba(20,4,7,0.22) 58%, rgba(20,4,7,0.08) 78%, rgba(20,4,7,0.03) 100%)',
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 -z-10"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-56 -z-10"
         style={{
-          background: 'linear-gradient(180deg, rgba(24,5,9,0) 0%, rgba(24,5,9,0.92) 100%)',
+          background:
+            'linear-gradient(180deg, rgba(20,4,7,0) 0%, rgba(20,4,7,0.14) 24%, rgba(20,4,7,0.44) 54%, rgba(20,4,7,0.82) 82%, rgba(20,4,7,0.98) 100%)',
         }}
       />
 
-      {/* Main Hero Grid */}
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
-        {/* Left Editorial Column */}
-        <div className="lg:col-span-7 flex flex-col items-start">
-          {/* Main H1 with React Bits BlurText */}
+      {/* Editorial Hero Composition — open right field lets the burgundy studio breathe */}
+      <div className="mx-auto flex w-full max-w-7xl flex-1 items-center px-5 sm:px-8">
+        <div className="max-w-2xl py-8 sm:py-12">
+          {/* Monumental Inter H1 with restrained single BlurText reveal */}
           <h1
             aria-label="Segurança jurídica com estratégia, rigor técnico e proximidade."
-            className="font-serif-editorial text-4xl font-semibold leading-[1.06] tracking-tight text-[#FAF6F0] sm:text-5xl lg:text-[3.85rem]"
+            className="text-[2.35rem] font-medium text-[#F7F2EA] sm:text-5xl lg:text-[4.15rem]"
           >
             <BlurText
               text="Segurança jurídica com estratégia, rigor técnico e proximidade."
-              delay={55}
+              delay={35}
+              stepDuration={0.32}
               animateBy="words"
               direction="bottom"
               trigger="load"
               effect="blur"
-              blur={8}
-              distance={22}
+              blur={4}
+              distance={10}
               className="inline-flex flex-wrap"
             />
           </h1>
 
-          {/* Subtitle */}
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#FAF6F0]/78 sm:text-lg">
-            Atuação dedicada em <strong className="font-semibold text-[#FAF6F0]">Direito Previdenciário</strong>,{' '}
-            Criminal, Civil, Consumidor, Tributário e Trabalhista. Atendimento presencial no Centro
-            de Ilhéus e online para todo o Brasil.
+          {/* Disciplined 58ch measure subtitle */}
+          <p className="mt-6 max-w-[56ch] text-base leading-[1.65] text-[#F7F2EA]/78 sm:text-[17px]">
+            Escritório da <strong className="font-medium text-[#F7F2EA]">Dra. Alice de Andrade</strong>{' '}
+            em Ilhéus, com atuação dedicada em{' '}
+            <strong className="font-medium text-[#F7F2EA]">Direito Previdenciário</strong>, Criminal,
+            Civil, Consumidor, Tributário e Trabalhista.
           </p>
 
-          {/* CTA Buttons */}
-          <div className="mt-9 flex w-full flex-col gap-3.5 sm:w-auto sm:flex-row sm:items-center">
-            <Magnet padding={48} magnetStrength={4} maxOffset={10} wrapperClassName="w-full sm:w-auto">
-              <a
-                href="https://wa.me/5573991663676?text=Ol%C3%A1%2C%20Dra.%20Alice%20de%20Andrade!%20Gostaria%20de%20agendar%20uma%20consulta%20jur%C3%ADdica."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#FCC221] px-7 py-4 text-sm sm:text-base font-semibold text-[#180509] shadow-[0_12px_36px_rgba(252,194,33,0.3)] transition-all duration-300 hover:bg-[#FFD447] hover:shadow-[0_14px_42px_rgba(252,194,33,0.45)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>Falar pelo WhatsApp</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </a>
-            </Magnet>
+          {/* Actions with crisp tactile press feedback */}
+          <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-press hover-arrow-x inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#FCC221] px-7 py-3.5 text-sm sm:text-[15px] font-semibold text-[#140407] hover:bg-[#FFD447] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <span>Falar pelo WhatsApp</span>
+              <ArrowRight className="arrow-shift-x h-4 w-4" />
+            </a>
 
             <a
               href="#atuacao"
-              className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#FAF6F0]/22 bg-[#FAF6F0]/[0.04] px-7 py-4 text-sm sm:text-base font-medium text-[#FAF6F0] backdrop-blur-md transition-all duration-300 hover:border-[#FCC221]/50 hover:bg-[#FCC221]/10 hover:text-[#FFE07A]"
+              className="btn-press hover-arrow inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#F7F2EA]/22 bg-[#140407]/40 px-7 py-3.5 text-sm sm:text-[15px] font-medium text-[#F7F2EA] glass-chrome hover:border-[#F7F2EA]/42 hover:bg-[#140407]/62 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FCC221]"
             >
-              <span>Áreas de Atuação</span>
+              <span>Ver áreas de atuação</span>
+              <ArrowUpRight className="arrow-shift h-4 w-4 opacity-75" />
             </a>
-          </div>
-
-          {/* Trust Micro-credentials */}
-          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs sm:text-sm text-[#FAF6F0]/68">
-            <div className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-[#FCC221]" />
-              <span>Edifício Cidade de Ilhéus • Centro, Ilhéus - BA</span>
-            </div>
-            <div className="hidden sm:block h-1 w-1 rounded-full bg-[#FCC221]/40" />
-            <div className="flex items-center gap-2">
-              <Star className="h-4 w-4 fill-[#FCC221] text-[#FCC221]" />
-              <span>5,0 no Google</span>
-            </div>
-            <div className="hidden sm:block h-1 w-1 rounded-full bg-[#FCC221]/40" />
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-[#FCC221]" />
-              <span>Sigilo assegurado</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Floating Glass Identity Card letting the Hero background breathe */}
-        <div className="lg:col-span-5 lg:self-end" data-gsap="hero-card">
-          <div className="mx-auto max-w-md lg:ml-auto lg:mr-0">
-            <div className="rounded-3xl border border-[#FCC221]/28 bg-[#180509]/72 p-6 sm:p-7 shadow-[0_28px_70px_rgba(0,0,0,0.6)] backdrop-blur-xl">
-              <div className="flex items-center gap-4">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#901B2D]/45 border border-[#FCC221]/35 p-2.5">
-                  <AliceLogo variant="emblem" className="h-full w-auto" />
-                </div>
-                <div className="min-w-0">
-                  <p className="font-serif-editorial text-xl sm:text-2xl font-semibold leading-tight text-[#FAF6F0]">
-                    Dra. Alice de Andrade
-                  </p>
-                  <p className="mt-0.5 text-xs sm:text-sm font-medium tracking-wide text-[#FCC221]">
-                    Direito Previdenciário & Advocacia
-                  </p>
-                </div>
-              </div>
-
-              <div className="gold-hairline my-5 h-px w-full opacity-45" />
-
-              <div className="space-y-2.5 text-xs sm:text-sm text-[#FAF6F0]/80">
-                <p className="flex items-center justify-between gap-3">
-                  <span className="text-[#FAF6F0]/55">Localização</span>
-                  <span className="font-medium text-right">Ed. Cidade de Ilhéus • Centro, BA</span>
-                </p>
-                <p className="flex items-center justify-between gap-3">
-                  <span className="text-[#FAF6F0]/55">Avaliação Google</span>
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#FCC221]">
-                    <Star className="h-3.5 w-3.5 fill-[#FCC221] text-[#FCC221]" />
-                    5,0
-                  </span>
-                </p>
-                <p className="flex items-center justify-between gap-3">
-                  <span className="text-[#FAF6F0]/55">Atendimento</span>
-                  <span className="font-medium text-right">Seg a Sex, até as 18:00</span>
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       </div>
 
-      {/* Institutional Commitments Strip with React Bits CountUp */}
-      <div className="mx-auto mt-14 sm:mt-20 w-full max-w-7xl px-5 sm:px-8" data-gsap="hero-metrics-wrap">
-        <div className="gold-hairline h-px w-full mb-8 opacity-60" />
-        <div className="grid grid-cols-2 gap-6 sm:gap-8 lg:grid-cols-4">
-          {COMMITMENT_METRICS.map((metric) => (
-            <div
-              key={metric.label}
-              data-gsap="hero-metric"
-              className="flex flex-col border-l border-[#FCC221]/25 pl-4 sm:pl-5"
-            >
-              <div className="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[#FCC221] tracking-tight">
-                <CountUp
-                  from={0}
-                  to={metric.to}
-                  duration={1.8}
-                  suffix={metric.suffix}
-                  mode="count"
-                />
-              </div>
-              <p className="mt-1.5 text-sm font-semibold text-[#FAF6F0]">{metric.label}</p>
-              <p className="mt-1 text-xs leading-relaxed text-[#FAF6F0]/60">{metric.detail}</p>
-            </div>
-          ))}
+      {/* Bottom Architectural Hairline Ledger (replaces noisy floating card & fake CountUp) */}
+      <div className="mx-auto mt-10 w-full max-w-7xl px-5 sm:px-8">
+        <div className="border-t border-[#F7F2EA]/14 pt-6 sm:pt-7">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-4 lg:gap-x-10">
+            {LEDGER_ITEMS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.label} className="min-w-0">
+                  <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[#FCC221]/85">
+                    <Icon className="h-3.5 w-3.5 shrink-0" />
+                    <span>{item.label}</span>
+                  </div>
+                  <p className="tabular-nums-clean mt-1.5 text-sm sm:text-[15px] font-medium text-[#F7F2EA]">
+                    {item.value}
+                  </p>
+                  <p className="mt-0.5 text-xs text-[#F7F2EA]/56">{item.meta}</p>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
