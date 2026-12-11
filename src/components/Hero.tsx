@@ -1,6 +1,5 @@
 import React from 'react';
 import { ArrowRight, ShieldCheck, MapPin, Sparkles, MessageCircle, Star } from 'lucide-react';
-import Aurora from './reactbits/Aurora';
 import BlurText from './reactbits/BlurText';
 import ShinyText from './reactbits/ShinyText';
 import Magnet from './reactbits/Magnet';
@@ -41,56 +40,30 @@ export const Hero: React.FC = () => {
       className="relative isolate min-h-[92vh] flex flex-col justify-between overflow-hidden bg-[#180509] pt-28 pb-12 sm:pt-36 sm:pb-16"
     >
       {/* Full-bleed Burgundy Legal Studio Background Image */}
-      <div className="pointer-events-none absolute inset-0 -z-30 overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
         <img
           src="/images/hero-borgonha.webp"
           alt=""
           aria-hidden="true"
           fetchPriority="high"
-          className="h-full w-full object-cover object-[28%_center] sm:object-center scale-[1.01]"
+          className="h-full w-full object-cover object-[28%_center] sm:object-center"
         />
       </div>
 
-      {/* Directional editorial wine scrims for crisp text readability */}
+      {/* Light edge feathering only to preserve text legibility without hiding the image */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20"
+        className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            'linear-gradient(95deg, rgba(24,5,9,0.93) 0%, rgba(24,5,9,0.78) 46%, rgba(24,5,9,0.42) 100%)',
+            'linear-gradient(90deg, rgba(24,5,9,0.52) 0%, rgba(24,5,9,0.22) 48%, rgba(24,5,9,0.04) 100%)',
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 -z-10"
         style={{
-          background:
-            'linear-gradient(180deg, rgba(24,5,9,0.72) 0%, rgba(24,5,9,0.12) 32%, rgba(24,5,9,0.45) 75%, rgba(24,5,9,0.97) 100%)',
-        }}
-      />
-
-      {/* Subtle React Bits Aurora light wash blended over background */}
-      <div className="pointer-events-none absolute inset-0 -z-10 mix-blend-soft-light">
-        <Aurora
-          colorStops={['#5E0E1D', '#901B2D', '#C98A14', '#4A0A16']}
-          amplitude={0.95}
-          blend={0.55}
-          speed={0.4}
-          opacity={0.48}
-          brightness={0.9}
-          layers={2}
-          mouseInteraction={true}
-          className="h-full w-full"
-        />
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.045]"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, #FCC221 1px, transparent 1px), linear-gradient(to bottom, #FCC221 1px, transparent 1px)',
-          backgroundSize: '88px 88px',
+          background: 'linear-gradient(180deg, rgba(24,5,9,0) 0%, rgba(24,5,9,0.92) 100%)',
         }}
       />
 
