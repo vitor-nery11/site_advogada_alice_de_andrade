@@ -1,7 +1,6 @@
 import React from 'react';
-import { ArrowRight, ShieldCheck, MapPin, Sparkles, MessageCircle, Star } from 'lucide-react';
+import { ArrowRight, ShieldCheck, MapPin, MessageCircle, Star } from 'lucide-react';
 import BlurText from './reactbits/BlurText';
-import ShinyText from './reactbits/ShinyText';
 import Magnet from './reactbits/Magnet';
 import CountUp from './reactbits/CountUp';
 import { AliceLogo } from './AliceLogo';
@@ -71,18 +70,6 @@ export const Hero: React.FC = () => {
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
         {/* Left Editorial Column */}
         <div className="lg:col-span-7 flex flex-col items-start">
-          {/* Eyebrow Badge with React Bits ShinyText */}
-          <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#FCC221]/30 bg-[#290810]/80 px-4 py-2 backdrop-blur-md">
-            <Sparkles className="h-3.5 w-3.5 text-[#FCC221] shrink-0" />
-            <ShinyText
-              text="ADVOCACIA EM ILHÉUS - BA • PREVIDENCIÁRIO & MULTIDISCIPLINAR"
-              color="#E5C878"
-              shineColor="#FFF3C4"
-              speed={3.2}
-              className="text-[11px] sm:text-xs font-semibold tracking-[0.16em] uppercase"
-            />
-          </div>
-
           {/* Main H1 with React Bits BlurText */}
           <h1
             aria-label="Segurança jurídica com estratégia, rigor técnico e proximidade."
